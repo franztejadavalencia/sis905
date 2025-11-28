@@ -1,0 +1,42 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+    <h1 class="title">SIS905 – Seguridad Informática</h1>
+    <h2 class="subtitle">Ingreso con usuario SQL Server</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuario SQL (login_sql)</mat-label>
+        <input matInput formControlName="user" />
+        <mat-error *ngIf="form.get('user')?.hasError('required')">
+          El usuario es obligatorio
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña SQL</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf="form.get('password')?.hasError('required')">
+          La contraseña es obligatoria
+        </mat-error>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        type="submit"
+        [disabled]="form.invalid || loading"
+      >
+        <ng-container *ngIf="!loading; else loadingTpl">
+          Ingresar
+        </ng-container>
+        <ng-template #loadingTpl>
+          <mat-progress-spinner
+            diameter="20"
+            mode="indeterminate"
+          ></mat-progress-spinner>
+        </ng-template>
+      </button>
+    </form>
+  </mat-card>
+</div>
